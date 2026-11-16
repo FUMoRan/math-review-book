@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>下载 Android App · 数学复习本</title>
+<meta name="theme-color" content="#4c6ef5">
+<link rel="icon" href="./icon-192.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --text:#1f2430; --text2:#4b5563; --muted:#7b8494;
+    --line:#e6e9f0; --brand:#4c6ef5; --brand-2:#3b5bdb; --brand-soft:#edf1ff;
+    --ok:#2f9e44; --radius:18px; --shadow:0 10px 30px rgba(31,36,48,.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 50% -120px, #e4e9ff 0%, rgba(246,247,251,0) 70%),
+      var(--bg);
+    color:var(--text); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:40px 20px 64px;}
+  .hero{text-align:center; padding:8px 0 26px;}
+  .appicon{
+    width:96px; height:96px; border-radius:22px; box-shadow:var(--shadow);
+    display:block; margin:0 auto 16px;
+  }
+  h1{font-size:28px; margin:0 0 6px; letter-spacing:.2px;}
+  .sub{color:var(--muted); font-size:14px; margin:0;}
+  .cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:22px; padding:14px 30px; border-radius:14px;
+    background:linear-gradient(180deg,var(--brand),var(--brand-2)); color:#fff;
+    font-size:16px; font-weight:700; text-decoration:none;
+    box-shadow:0 10px 22px rgba(76,110,245,.32);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover{transform:translateY(-1px); box-shadow:0 14px 28px rgba(76,110,245,.38);}
+  .meta{margin-top:10px; color:var(--muted); font-size:12.5px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin-top:18px; box-shadow:var(--shadow);
+  }
+  .card h2{font-size:16.5px; margin:0 0 14px; display:flex; align-items:center; gap:8px;}
+  .num{
+    width:24px; height:24px; border-radius:50%; flex:0 0 24px;
+    background:var(--brand-soft); color:var(--brand);
+    font-size:13px; font-weight:700; display:grid; place-items:center;
+  }
+  ol{margin:0; padding-left:0; list-style:none; counter-reset:step;}
+  ol li{
+    position:relative; padding:0 0 14px 40px; counter-increment:step;
+    color:var(--text2); font-size:14.5px;
+  }
+  ol li:last-child{padding-bottom:0;}
+  ol li::before{
+    content:counter(step); position:absolute; left:0; top:1px;
+    width:26px; height:26px; border-radius:50%;
+    background:var(--brand-soft); color:var(--brand);
+    font-size:13px; font-weight:700; display:grid; place-items:center;
+  }
+  b{color:var(--text);}
+  .pill{
+    display:inline-block; background:var(--brand-soft); color:var(--brand);
+    border-radius:999px; padding:1px 9px; font-size:12.5px; font-weight:600;
+  }
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px;}
+  .feature{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 14px; box-shadow:var(--shadow);
+  }
+  .feature .t{font-weight:700; font-size:14px; margin-bottom:4px;}
+  .feature .d{color:var(--muted); font-size:12.5px; line-height:1.55;}
+  .note{
+    margin-top:18px; padding:14px 16px; border-radius:14px;
+    background:#f0fbf3; border:1px solid #cdebd5; color:#256b34; font-size:13.5px;
+  }
+  .warn{
+    margin-top:14px; padding:14px 16px; border-radius:14px;
+    background:#fff8ec; border:1px solid #ffe0b3; color:#8a5a13; font-size:13.5px;
+  }
+  details{
+    border-top:1px solid var(--line); padding:14px 0 4px; font-size:14px;
+  }
+  details:first-of-type{border-top:0; padding-top:0;}
+  summary{cursor:pointer; font-weight:600; color:var(--text);}
+  details p{color:var(--text2); margin:10px 0 4px;}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:28px;}
+  a.plain{color:var(--brand); text-decoration:none;}
+  @media (max-width:560px){
+    .wrap{padding:28px 16px 48px;}
+    h1{font-size:24px;}
+    .grid{grid-template-columns:1fr;}
+    .card{padding:20px 18px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <img class="appicon" src="./icon-512.png" alt="数学复习本 App 图标">
+    <h1>数学复习本 · Android App</h1>
+    <p class="sub">更跟手的错题本，数据仍只存在你自己的手机里</p>
+    <a class="cta" href="./downloads/math-review-book-1.0.0.apk" download>
+      下载 APK（约 2.4 MB）
+    </a>
+    <div class="meta">版本 1.0.0 · 适用于 Android 6.0 及以上 · 完全离线</div>
+  </section>
+
+  <div class="grid">
+    <div class="feature"><div class="t">滚动更跟手</div><div class="d">去掉高开销模糊与动效，公式只保留一份渲染结果。</div></div>
+    <div class="feature"><div class="t">数据可迁移</div><div class="d">网页版导出的 JSON 备份可直接导入，文字和配图都支持。</div></div>
+    <div class="feature"><div class="t">网页版不变</div><div class="d">原网页与上传功能完全不动，两边可以各自使用。</div></div>
+  </div>
+
+  <section class="card">
+    <h2>安装 App</h2>
+    <ol>
+      <li>点上面的按钮下载 <b>APK</b> 文件。</li>
+      <li>在通知栏或「文件管理 → 下载」里点开它；如果系统提示，允许<b>安装未知来源应用</b>。</li>
+      <li>安装完成后打开「数学复习本」，首次启动会自动载入内置真题。</li>
+    </ol>
+    <div class="warn">如果手机提示「未安装应用」或「安全风险」，请确认下载完整，并在系统设置里允许浏览器安装应用。App 不联网也能正常使用。</div>
+  </section>
+
+  <section class="card">
+    <h2>把网页版数据导入 App</h2>
+    <ol>
+      <li>在网页版点右上角 <span class="pill">导出</span>，得到纯文字备份；想连配图一起迁移，就在「设置」里点 <span class="pill">完整备份（含图片）</span>。</li>
+      <li>把下载到的 <b>.json</b> 文件传到手机（微信文件传输助手、网盘、数据线都可以）。</li>
+      <li>打开 App，点右上角 <span class="pill">导入</span>，选中这个 JSON；提示时选择「替换」或「追加」即可。</li>
+    </ol>
+    <div class="note">导入只影响 App 自己的数据。网页版的题库、配图和上传功能都不会被改动，可以继续照常使用。</div>
+  </section>
+
+  <section class="card">
+    <h2>常见问题</h2>
+    <details>
+      <summary>iPhone 能装吗？</summary>
+      <p>这个安装包只适用于 Android。iPhone 无法从网页直接安装 App，可以继续把网页版「添加到主屏幕」使用。</p>
+    </details>
+    <details>
+      <summary>App 和网页版的数据会自动同步吗？</summary>
+      <p>不会。两者数据各自保存在本机，通过 JSON 备份手动迁移。建议定期在 App 里点「导出」备份。</p>
+    </details>
+    <details>
+      <summary>导出按钮为什么和网页版表现不一样？</summary>
+      <p>App 里点「导出」会直接把备份保存到系统的「下载 / 数学复习本」文件夹，并提示保存位置，不会再弹出浏览器的下载条。</p>
+    </details>
+    <details>
+      <summary>以后更新 App 会丢数据吗？</summary>
+      <p>正常覆盖安装不会丢数据。更新前仍建议先导出一次备份，以防万一。</p>
+    </details>
+  </section>
+
+  <footer>
+    数学复习本 · 源码可见但非开源，使用须获授权 · <a class="plain" href="./index.html">返回网页版</a>
+  </footer>
+</div>
+</body>
+</html>

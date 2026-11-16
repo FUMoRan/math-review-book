@@ -1,0 +1,35 @@
+/* =========================================================
+   App 端专用样式覆盖（只作用于 mobile/www，网页版不受影响）
+   目标：去掉高开销的合成层与动效，让长列表在手机上更跟手
+   ========================================================= */
+
+/* 1) 顶栏与弹层去掉 backdrop-filter：滚动时不再反复做背景模糊 */
+header{
+  background:var(--card);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.modal{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+/* 2) 关闭入场/过渡动画（App 内由 mobile-init.js 同步关闭） */
+html[data-anim="on"] .card.enter{animation:none !important;}
+*{
+  transition-duration:0s !important;
+  animation-duration:0s !important;
+}
+
+/* 3) 长卡片默认跳过屏幕外的排版与绘制，滚动减少掉帧 */
+.card{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 180px;
+}
+
+/* 4) 触摸细节：去掉点击高亮与双击缩放延迟 */
+html, body{-webkit-tap-highlight-color:transparent;}
+button, .tag, .status, summary{touch-action:manipulation;}
+
+/* 5) 键盘弹出时输入框不被顶栏遮住 */
+:root{--app-safe-bottom:env(safe-area-inset-bottom, 0px);}

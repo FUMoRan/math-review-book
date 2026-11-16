@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystorePropsFile = rootProject.file('keystore.properties')
+def hasReleaseKey = keystorePropsFile.exists()
+def releaseProps = new Properties()
+if (hasReleaseKey) {
+    keystorePropsFile.withInputStream { releaseProps.load(it) }
+}
+
+android {
+    namespace 'com.fumoran.mathreview'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.fumoran.mathreview'
+        minSdk 23
+        // 34 而非 35：避免 Android 15 强制 edge-to-edge 把网页顶栏压到状态栏下面
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    // 直接复用 mobile/www，避免再复制一份网页资源
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../www']
+        }
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile rootProject.file(releaseProps['storeFile'])
+                storePassword releaseProps['storePassword']
+                keyAlias releaseProps['keyAlias']
+                keyPassword releaseProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
