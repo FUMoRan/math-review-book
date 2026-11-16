@@ -98,6 +98,12 @@ button.primary{background:var(--brand); border-color:var(--brand); color:#fff;}
 button.primary:hover{background:var(--accent-bg); color:#fff;}
 html[data-theme="dark"] button.primary{color:#12141a;}
 button.ghost{background:transparent;}
+a.applink{
+  padding:8px 14px; border:1px solid var(--line); border-radius:10px;
+  background:var(--card); color:var(--text); text-decoration:none;
+  white-space:nowrap; font-size:14px; transition:.15s;
+}
+a.applink:hover{border-color:var(--brand); color:var(--brand);}
 main{max-width:var(--mainw); margin:0 auto; padding:20px; transition:max-width .2s ease;}
 .count{color:var(--muted); font-size:13px; margin:0 0 12px 2px;}
 
